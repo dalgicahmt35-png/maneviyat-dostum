@@ -1,145 +1,23 @@
 package com.maneviyat.dostum;
-
-import android.app.Activity;
-import android.os.Bundle;
-import android.content.Intent;
-import android.speech.RecognizerIntent;
-import android.speech.tts.TextToSpeech;
-import android.graphics.Color;
-import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
-import android.view.Gravity;
-import android.view.View;
-import android.widget.*;
-import java.util.*;
-
-public class MainActivity extends Activity {
-    private final int green = Color.rgb(3, 58, 39);
-    private final int gold = Color.rgb(222, 180, 83);
-    private TextToSpeech tts;
-    private boolean ttsReady = false;
-    private LinearLayout root;
-    private static final int VOICE_REQUEST = 71;
-
-    @Override public void onCreate(Bundle state) {
-        super.onCreate(state);
-        getWindow().setStatusBarColor(green);
-        getWindow().setNavigationBarColor(Color.rgb(0, 35, 25));
-        tts = new TextToSpeech(this, status -> {
-            if (status == TextToSpeech.SUCCESS) {
-                int result = tts.setLanguage(new Locale("tr", "TR"));
-                ttsReady = result != TextToSpeech.LANG_MISSING_DATA && result != TextToSpeech.LANG_NOT_SUPPORTED;
-            }
-        });
-        showHome();
-    }
-
-    private GradientDrawable shape(int color, int stroke) {
-        GradientDrawable d = new GradientDrawable();
-        d.setColor(color); d.setCornerRadius(28);
-        if (stroke != 0) d.setStroke(2, stroke);
-        return d;
-    }
-
-    private TextView text(String value, int size, int color, boolean bold) {
-        TextView t = new TextView(this);
-        t.setText(value); t.setTextSize(size); t.setTextColor(color);
-        if (bold) t.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        return t;
-    }
-
-    private void showHome() {
-        ScrollView scroll = new ScrollView(this);
-        root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(18, 16, 18, 20); root.setBackgroundColor(green);
-        scroll.addView(root);
-        setContentView(scroll);
-
-        LinearLayout header = new LinearLayout(this);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-        TextView brand = text("☾  Maneviyat Dostum", 27, gold, true);
-        header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView settings = text("⚙", 28, gold, true); header.addView(settings);
-        root.addView(header);
-        TextView subtitle = text("Hayırlı günler, Ahmet kardeşim", 15, Color.WHITE, false);
-        subtitle.setPadding(4, 6, 4, 16); root.addView(subtitle);
-
-        TextView hero = text("🕋\n\nKÂBE’YE GÖNÜL VERENLERE\nHuzur ve bereket olsun", 23, Color.WHITE, true);
-        hero.setGravity(Gravity.CENTER); hero.setPadding(12, 38, 12, 38);
-        hero.setBackground(shape(Color.rgb(18, 83, 57), gold));
-        root.addView(hero, margin(-1, 205, 0, 12, 0, 14));
-
-        TextView prayer = text("NAMAZ VAKİTLERİ\n\nİmsak      Güneş      Öğle      İkindi      Akşam      Yatsı\n--:--       --:--       --:--      --:--       --:--       --:--\n\nKonum izni verildiğinde vakitler hesaplanacak.", 15, green, true);
-        prayer.setGravity(Gravity.CENTER); prayer.setPadding(12, 18, 12, 18);
-        prayer.setBackground(shape(Color.rgb(250, 241, 216), gold));
-        root.addView(prayer, margin(-1, -2, 0, 0, 0, 14));
-
-        LinearLayout row1 = new LinearLayout(this); row1.setOrientation(LinearLayout.HORIZONTAL);
-        row1.addView(card("🧭  Kıble Pusulası", "Kâbe yönünü bul"), new LinearLayout.LayoutParams(0, 112, 1));
-        row1.addView(card("📖  Kur’an ve Hatim", "Dinle, oku, takip et"), new LinearLayout.LayoutParams(0, 112, 1));
-        root.addView(row1);
-        LinearLayout row2 = new LinearLayout(this); row2.setOrientation(LinearLayout.HORIZONTAL);
-        row2.addView(card("🗓  Dinî Takvim", "Kandiller ve özel günler"), new LinearLayout.LayoutParams(0, 112, 1));
-        row2.addView(card("🔭  Bilim ve İslam", "Tartışmalar ve dinletiler"), new LinearLayout.LayoutParams(0, 112, 1));
-        root.addView(row2);
-
-        TextView assistant = text("🎙  Sesli Asistan\nAhmet kardeşim, benimle konuş", 19, Color.WHITE, true);
-        assistant.setGravity(Gravity.CENTER); assistant.setPadding(12, 22, 12, 22);
-        assistant.setBackground(shape(Color.rgb(8, 40, 68), gold));
-        assistant.setOnClickListener(v -> startVoice());
-        root.addView(assistant, margin(-1, -2, 0, 14, 0, 14));
-
-        TextView note = text("Ana Sayfa     •     Namaz     •     Hatim     •     Dinletiler     •     Menü", 13, gold, true);
-        note.setGravity(Gravity.CENTER); root.addView(note);
-        TextView disclaimer = text("İlk sürüm arayüz prototipidir. Canlı namaz vakitleri, pusula, Kur’an yayınları ve sohbet servisi sonraki geliştirme adımlarıdır.", 12, Color.LTGRAY, false);
-        disclaimer.setPadding(4, 18, 4, 4); root.addView(disclaimer);
-    }
-
-    private LinearLayout.LayoutParams margin(int w, int h, int l, int t, int r, int b) {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(w, h);
-        p.setMargins(l,t,r,b); return p;
-    }
-
-    private View card(String title, String desc) {
-        LinearLayout box = new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL);
-        box.setGravity(Gravity.CENTER); box.setPadding(8, 8, 8, 8);
-        box.setBackground(shape(Color.rgb(9, 76, 51), gold));
-        TextView a = text(title, 16, gold, true); a.setGravity(Gravity.CENTER);
-        TextView b = text(desc, 12, Color.WHITE, false); b.setGravity(Gravity.CENTER);
-        box.addView(a); box.addView(b);
-        LinearLayout.LayoutParams p = (LinearLayout.LayoutParams) box.getLayoutParams();
-        box.setOnClickListener(v -> Toast.makeText(this, title + " bölümü sonraki geliştirme aşamasında.", Toast.LENGTH_SHORT).show());
-        box.setPadding(6, 8, 6, 8);
-        return box;
-    }
-
-    private void startVoice() {
-        if (ttsReady) tts.speak("Ahmet kardeşim, selamün aleyküm. Hoş geldin. Sana nasıl yardımcı olabilirim?", TextToSpeech.QUEUE_FLUSH, null, "welcome");
-        try {
-            Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-            i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-            i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "tr-TR");
-            i.putExtra(RecognizerIntent.EXTRA_PROMPT, "Seni dinliyorum Ahmet kardeşim");
-            startActivityForResult(i, VOICE_REQUEST);
-        } catch (Exception e) {
-            Toast.makeText(this, "Bu telefonda ses tanıma hizmeti bulunamadı.", Toast.LENGTH_LONG).show();
-        }
-    }
-
-    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == VOICE_REQUEST && resultCode == RESULT_OK && data != null) {
-            ArrayList<String> results = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
-            if (results != null && !results.isEmpty()) {
-                String heard = results.get(0);
-                Toast.makeText(this, "Duyduğum: " + heard, Toast.LENGTH_LONG).show();
-                if (ttsReady) tts.speak("Seni duydum Ahmet kardeşim. Bu ilk sürümde çevrimiçi sohbet bağlantısı henüz eklenmedi.", TextToSpeech.QUEUE_FLUSH, null, "heard");
-            }
-        }
-    }
-
-    @Override protected void onDestroy() {
-        if (tts != null) { tts.stop(); tts.shutdown(); }
-        super.onDestroy();
-    }
+import android.Manifest;import android.app.*;import android.content.*;import android.content.pm.PackageManager;import android.hardware.*;import android.location.*;import android.os.*;import android.graphics.Color;import android.graphics.Typeface;import android.graphics.drawable.GradientDrawable;import android.view.Gravity;import android.widget.*;import android.speech.tts.TextToSpeech;import android.speech.RecognizerIntent;import org.json.JSONObject;import java.net.*;import java.text.SimpleDateFormat;import java.util.*;import java.util.concurrent.*;
+public class MainActivity extends Activity implements SensorEventListener{
+ int green=Color.rgb(3,58,39),gold=Color.rgb(222,180,83),cream=Color.rgb(250,241,216);static final int LOC=41,VOICE=71;
+ TextToSpeech tts;boolean ttsReady;LocationManager lm;SensorManager sm;Sensor accel,mag;float[] gravity,magnetic;Location loc;LinearLayout root;TextView status,prayers,compass;String[] times;ExecutorService io=Executors.newSingleThreadExecutor();
+ public void onCreate(Bundle b){super.onCreate(b);getWindow().setStatusBarColor(green);getWindow().setNavigationBarColor(green);lm=(LocationManager)getSystemService(LOCATION_SERVICE);sm=(SensorManager)getSystemService(SENSOR_SERVICE);accel=sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);mag=sm.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD);tts=new TextToSpeech(this,s->{if(s==0)ttsReady=tts.setLanguage(new Locale("tr","TR"))>=TextToSpeech.LANG_AVAILABLE;});home();if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=0&&checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)!=0)requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION},LOC);else locate();if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=0)requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},42);}
+ public void onRequestPermissionsResult(int r,String[] p,int[] g){super.onRequestPermissionsResult(r,p,g);if(r==LOC&&g.length>0&&g[0]==0)locate();else if(r==LOC)status.setText("Konum izni verilmedi. Ayarlardan izin verebilirsiniz.");}
+ void locate(){try{if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=0&&checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)!=0)return;Location l=null;if(lm.isProviderEnabled("gps"))l=lm.getLastKnownLocation("gps");if(l==null&&lm.isProviderEnabled("network"))l=lm.getLastKnownLocation("network");if(l!=null){got(l);return;}String p=lm.isProviderEnabled("network")?"network":"gps";lm.requestSingleUpdate(p,new LocationListener(){public void onLocationChanged(Location x){got(x);}public void onProviderDisabled(String s){}public void onProviderEnabled(String s){}public void onStatusChanged(String s,int a,Bundle b){}},Looper.getMainLooper());status.setText("Konum alınıyor…");}catch(Exception e){status.setText("Konum alınamadı. GPS'i açıp yenileyin.");}}
+ void got(Location l){loc=l;status.setText("Konum hazır • "+String.format(Locale.US,"%.3f, %.3f",l.getLatitude(),l.getLongitude()));fetchTimes(l.getLatitude(),l.getLongitude());updateCompass();}
+ void fetchTimes(double lat,double lon){String date=new SimpleDateFormat("dd-MM-yyyy",Locale.US).format(new Date());io.execute(()->{HttpURLConnection c=null;try{c=(HttpURLConnection)new URL("https://api.aladhan.com/v1/timings/"+date+"?latitude="+lat+"&longitude="+lon+"&method=13").openConnection();c.setConnectTimeout(12000);c.setReadTimeout(12000);Scanner sc=new Scanner(c.getInputStream()).useDelimiter("\\A");JSONObject t=new JSONObject(sc.hasNext()?sc.next():"").getJSONObject("data").getJSONObject("timings");String[] keys={"Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"};String[] v=new String[6];for(int i=0;i<6;i++)v[i]=t.getString(keys[i]).substring(0,5);runOnUiThread(()->{times=v;String[] n={"İmsak","Güneş","Öğle","İkindi","Akşam","Yatsı"};StringBuilder s=new StringBuilder("BUGÜNÜN NAMAZ VAKİTLERİ\n\n");for(int i=0;i<6;i++)s.append(n[i]).append("   ").append(v[i]).append(i%2==1?"\n":"       ");prayers.setText(s.toString());});}catch(Exception e){runOnUiThread(()->status.setText("Vakit servisine ulaşılamadı. İnterneti kontrol edin."));}finally{if(c!=null)c.disconnect();}});}
+ float qibla(){double a=Math.toRadians(21.4225),b=Math.toRadians(39.8262),p=Math.toRadians(loc.getLatitude()),d=b-Math.toRadians(loc.getLongitude());return(float)((Math.toDegrees(Math.atan2(Math.sin(d),Math.cos(p)*Math.tan(a)-Math.sin(p)*Math.cos(d)))+360)%360);}
+ void updateCompass(){if(loc!=null&&compass!=null)compass.setText("KÂBE YÖNÜ\n"+Math.round(qibla())+"°\n\nPusula sensörü yönü gösterecek.");}
+ public void onSensorChanged(SensorEvent e){if(e.sensor.getType()==Sensor.TYPE_ACCELEROMETER)gravity=e.values.clone();if(e.sensor.getType()==Sensor.TYPE_MAGNETIC_FIELD)magnetic=e.values.clone();if(gravity!=null&&magnetic!=null&&compass!=null&&loc!=null){float[] r=new float[9],i=new float[9];if(SensorManager.getRotationMatrix(r,i,gravity,magnetic)){float[] o=new float[3];SensorManager.getOrientation(r,o);float heading=(float)Math.toDegrees(o[0]);float relative=(qibla()-heading+360)%360;compass.setText("🧭 KIBLE PUSULASI\n\nKâbe: "+Math.round(qibla())+"°\nTelefon yönüne göre: "+Math.round(relative)+"°\n\nTelefonu düz tutup kalibre edin.");}}}
+ public void onAccuracyChanged(Sensor s,int a){}protected void onResume(){super.onResume();if(sm!=null){if(accel!=null)sm.registerListener(this,accel,3);if(mag!=null)sm.registerListener(this,mag,3);}}protected void onPause(){super.onPause();if(sm!=null)sm.unregisterListener(this);}
+ void home(){ScrollView sv=new ScrollView(this);root=new LinearLayout(this);root.setOrientation(1);root.setPadding(18,18,18,24);root.setBackgroundColor(green);sv.addView(root);setContentView(sv);root.addView(txt("☾  Maneviyat Dostum",27,gold,true));root.addView(txt("Hayırlı günler, Ahmet kardeşim",15,-1,false));TextView hero=txt("🕋\n\nKÂBE’YE GÖNÜL VERENLERE\nHuzur ve bereket olsun",22,-1,true);hero.setGravity(17);hero.setPadding(10,28,10,28);hero.setBackground(bg(Color.rgb(18,83,57),gold));root.addView(hero,lp(-1,180,0,12));status=txt("Konum izni bekleniyor…",13,-1,false);root.addView(status);prayers=txt("Namaz vakitleri konum alınınca yüklenecek.",16,green,true);prayers.setGravity(17);prayers.setPadding(12,18,12,18);prayers.setBackground(bg(cream,gold));root.addView(prayers,lp(-1,-2,0,12));add("🧭  Kıble Pusulası",()->qiblaPage());add("📖  Kur’an ve Hatim",()->info("Kur’an ses akışı ve hatim takibi sonraki entegrasyon aşamasında."));add("🗓  Dinî Takvim",()->info("Diyanet resmî takvim kaynağı entegrasyonu sıradaki aşamada."));add("🔭  Bilim ve İslam Dinletileri",()->info("Platformların izinli oynatma bağlantılarıyla arşiv hazırlanacak."));add("🎙  Sesli Asistan",()->voice());add("↻  Konumu ve vakitleri yenile",()->locate());root.addView(txt("Namaz vakitleri: AlAdhan API • yöntem 13 (Diyanet hesaplama yöntemi). Yerel resmî takvimle karşılaştırın.",11,Color.LTGRAY,false));}
+ void qiblaPage(){root.removeAllViews();root.addView(txt("Kıble Pusulası",25,gold,true));compass=txt("Konum ve sensör bekleniyor…",23,green,true);compass.setGravity(17);compass.setPadding(10,55,10,55);compass.setBackground(bg(cream,gold));root.addView(compass,lp(-1,250,0,16));updateCompass();add("Konumu yenile",()->locate());add("Ana sayfa",()->home());}
+ void info(String s){root.removeAllViews();root.addView(txt(s,17,-1,false));add("Ana sayfa",()->home());}
+ void voice(){if(ttsReady)tts.speak("Ahmet kardeşim, selamün aleyküm. Hoş geldin. Sana nasıl yardımcı olabilirim?",0,null,"welcome");try{Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE,"tr-TR");i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);startActivityForResult(i,VOICE);}catch(Exception e){Toast.makeText(this,"Ses tanıma servisi bulunamadı.",1).show();}}
+ protected void onActivityResult(int r,int c,Intent d){super.onActivityResult(r,c,d);if(r==VOICE&&c==-1&&d!=null){ArrayList<String>a=d.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);if(a!=null&&!a.isEmpty())Toast.makeText(this,"Duyduğum: "+a.get(0),1).show();}}
+ void add(String s,Runnable a){TextView v=txt(s,17,-1,true);v.setGravity(17);v.setPadding(10,18,10,18);v.setBackground(bg(Color.rgb(9,76,51),gold));v.setOnClickListener(w->a.run());root.addView(v,lp(-1,-2,0,10));}
+ TextView txt(String s,int z,int c,boolean b){TextView t=new TextView(this);t.setText(s);t.setTextSize(z);t.setTextColor(c);if(b)t.setTypeface(null,1);return t;}GradientDrawable bg(int c,int st){GradientDrawable d=new GradientDrawable();d.setColor(c);d.setCornerRadius(24);if(st!=0)d.setStroke(2,st);return d;}LinearLayout.LayoutParams lp(int w,int h,int top,int bottom){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(w,h);p.setMargins(0,top,0,bottom);return p;}
+ protected void onDestroy(){io.shutdownNow();if(tts!=null){tts.stop();tts.shutdown();}super.onDestroy();}
 }
