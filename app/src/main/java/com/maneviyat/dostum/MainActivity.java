@@ -24,11 +24,22 @@ public class MainActivity extends Activity implements SensorEventListener{
 
  int heartIndex=0;
  String[][] heartWords={
-  {"Ahmet kardeşim, üzülme ve ümitsizliğe kapılma. Allah Kur’an’da, “Şüphesiz Allah sabredenlerle beraberdir” buyurur. Bugün her şeyi çözmek zorunda değilsin. Bir adım at, dua et ve kendine merhametli davran.","Bakara Suresi, 153. ayet"},
-  {"Peygamber Efendimiz Taif’te çok ağır bir üzüntü ve incinme yaşadı. Buna rağmen merhametinden ve Allah’a güveninden vazgeçmedi. Senin de zor bir gün geçirmen değersiz ya da yalnız olduğun anlamına gelmez. Allah’ın rahmetinden ümit kesme.","Siyer: Taif yolculuğu • İnşirah Suresi, 5–6. ayetler"},
-  {"Hz. Yunus’un kavmi hatasını fark edip Allah’a yöneldiğinde Allah onlardan azabı kaldırdı. Bu kıssa bize dönüş kapısının ve ümidin kapanmadığını hatırlatır. Bugün küçük de olsa güzel bir başlangıç yapabilirsin.","Yunus Suresi, 98. ayet"},
-  {"Peygamberimiz ve ona inananlar Mekke’de baskı ve boykot gibi ağır imtihanlardan geçti. Zorluklar onların değerini azaltmadı. Sen de yaşadığın sıkıntıyı tek başına taşımak zorunda değilsin; dua et, güvendiğin biriyle konuş ve yardım istemekten çekinme.","Siyer: Mekke dönemi ve boykot"},
-  {"Hz. Musa ve beraberindekiler önlerinde deniz, arkalarında Firavun ordusu varken çaresiz göründüler. Allah’ın yardımıyla bir çıkış yolu açıldı. Bazen göremediğimiz çözümler olabilir. Bugün umudunu koru ve yapabileceğin en hayırlı küçük işi seç.","Şuarâ Suresi, 61–აზე"}
+  {"Ahmet kardeşim, bugün ağır geliyorsa biraz durup nefes al. Allah sabredenlerle beraberdir. Sabrın, hiç üzülmemek değil; zorlukta da doğru ve güzel olana tutunmaya çalışmaktır. Bugün atacağın küçük bir hayırlı adım yeter.","Kur’an: Bakara 2/153 • Bu bölümün açıklaması"},
+  {"Allah buyuruyor: “Her güçlükle beraber bir kolaylık vardır.” Bu, her sıkıntının hemen biteceği vaadi değildir; zorluk içinde de Allah’ın lütfunu ve çıkış yollarını arayabileceğimizi hatırlatır.","Kur’an: İnşirah 94/5–6"},
+  {"Peygamber Efendimiz Taif’te incitildi ve reddedildi. Buna rağmen intikamı değil merhameti tercih etti. İnsanların bugün seni anlamaması, değerini belirlemez. Sen de gücün yettiğince güzel ahlakını koru.","Siyer: Taif yolculuğu • Rivayet: Sahih Buhârî, Bed’ü’l-halk"},
+  {"Hz. Eyyûb uzun bir hastalık ve sıkıntı döneminde Rabbine yöneldi. Kur’an onun sabrını ve Allah’ın rahmetini anlatır. Derdini Allah’a açmakta, yardım istemekte ve tedavi aramakta sakınca yoktur.","Kur’an: Enbiyâ 21/83–84 • Sâd 38/41–44"},
+  {"Hz. Yusuf haksızlığa uğradı, ailesinden ayrı kaldı ve nice imtihandan geçti. Sonunda Allah’ın takdiriyle kavuşma ve ferahlık geldi. Bugün yaşadığın bir olay, hayatının tamamını tanımlamaz.","Kur’an: Yusuf 12/86–90"},
+  {"Hz. Yunus karanlıklar içinde Rabbine dua etti. Allah onun duasını kabul etti ve onu sıkıntıdan kurtardı. Sen de içinden geldiği gibi dua edebilirsin: “Senden başka ilah yoktur. Seni tenzih ederim. Ben gerçekten zalimlerden oldum.”","Kur’an: Enbiyâ 21/87–88"},
+  {"Hz. Musa ve İsrailoğulları deniz karşısında çaresiz göründüklerinde Musa, “Rabbim benimle beraberdir; bana yol gösterecektir” dedi. Çaresiz hissettiğinde sen de sebeplere sarıl ve Allah’tan yardım iste.","Kur’an: Şuarâ 26/61–62"},
+  {"Peygamber Efendimiz şöyle bildirdi: Müminin hâli hayret vericidir; nimete kavuşunca şükreder, sıkıntıya uğrayınca sabreder. Her iki hâl de onun için hayra vesile olur. Bugün küçük bir nimeti fark edip şükretmeyi dene.","Sahih Müslim, Zühd, 64 (2999)"},
+  {"Allah’ın rahmetinden ümit kesme. Geçmişte hata yapmış olman, bugün tövbe edip daha iyiye yönelmene engel değildir. Rahmet kapısı için samimi bir dönüşle yeniden başlayabilirsin.","Kur’an: Zümer 39/53"},
+  {"Peygamber Efendimiz, gerçek kuvvetin öfke anında kendine hâkim olmak olduğunu bildirdi. Bugün seni yoran bir şey varsa hemen tepki vermek zorunda değilsin. Biraz sakinleş, sonra en doğru adımı seç.","Sahih Buhârî, Edeb, 76; Sahih Müslim, Birr, 107"},
+  {"Allah hiç kimseye gücünün yettiğinden fazlasını yüklemez. Bu ayet, acını küçümsemek için değil; yardım istemeyi, yükünü paylaşmayı ve gücün ölçüsünde adım atmayı hatırlamak içindir.","Kur’an: Bakara 2/286"},
+  {"Peygamberimiz, Allah’a en sevimli amellerin az da olsa devamlı olanlar olduğunu bildirdi. Kendinden bugün büyük şeyler bekleme. Bir dua, bir iyilik, bir sayfa Kur’an… Küçük ama devamlı bir adım seç.","Sahih Buhârî, Rikāk, 18; Sahih Müslim, Salâtü’l-müsâfirîn, 216"},
+  {"Geçmiş kavimlerin kıssaları yalnızca korkutmak için değil, ibret almak içindir. Haksızlık ve kibir insanı yıpratır; tövbe, adalet ve merhamet ise insanı iyiliğe çağırır. Bugün kendi davranışında düzeltebileceğin bir şeyi seç.","Kur’an: Hûd 11/100–102 • Ankebût 29/40"},
+  {"Peygamber Efendimiz müminlerin birbirine merhamet ve destek konusunda tek bir beden gibi olduğunu anlattı. Sen de bugün bir yakınının hâlini sor. Bazen bir gönül almak, insanın kendi kalbine de ferahlık verir.","Sahih Buhârî, Edeb, 27; Sahih Müslim, Birr, 66"},
+  {"Korku ve hüzün yaşamak insan olmanın bir parçasıdır. Kur’an, Hz. Yakub’un derin hüznünü de anlatır; o hüznünü Allah’a arz eder. Duygularını bastırmak zorunda değilsin. Rabbine içini dök ve güvendiğin biriyle konuş.","Kur’an: Yusuf 12/84–86"},
+  {"Bugün bir iyilik yap: birini dinle, özür dilemen gerekiyorsa dile, imkânın varsa paylaş. Peygamberimiz güzel sözün de sadaka olduğunu bildirdi. Hayra küçük bir adımla başlayabilirsin.","Sahih Buhârî, Edeb, 34; Sahih Müslim, Zekât, 56"}
  };
  void heartPage(){
   root.removeAllViews();
@@ -36,10 +47,13 @@ public class MainActivity extends Activity implements SensorEventListener{
   root.addView(txt("Moralin düştüğünde buradayım Ahmet kardeşim. Bir hatırlatma seç, oku veya sesli dinle.",15,-1,false),lp(-1,-2,8,14));
   TextView message=txt("",18,green,true);message.setPadding(18,20,18,20);message.setBackground(bg(cream,gold));message.setGravity(Gravity.CENTER_VERTICAL);root.addView(message,lp(-1,-2,0,10));
   TextView source=txt("",13,gold,true);root.addView(source,lp(-1,-2,0,14));
-  Runnable show=()->{String[] item=heartWords[heartIndex%heartWords.length];message.setText(item[0]);source.setText(item[1]);};
+  heartIndex=new java.util.Random().nextInt(heartWords.length);
+  int previous=getPreferences(0).getInt("last_heart_index",-1);
+  if(heartWords.length>1&&heartIndex==previous)heartIndex=(heartIndex+1+new java.util.Random().nextInt(heartWords.length-1))%heartWords.length;
+  Runnable show=()->{String[] item=heartWords[heartIndex%heartWords.length];message.setText(item[0]);source.setText(item[1]);getPreferences(0).edit().putInt("last_heart_index",heartIndex).apply();};
   show.run();
   add("🔊  Sesli oku",()->{if(ttsReady)tts.speak(heartWords[heartIndex%heartWords.length][0],TextToSpeech.QUEUE_FLUSH,null,"heart_message");else Toast.makeText(this,"Türkçe ses motoru hazır değil.",Toast.LENGTH_SHORT).show();});
-  add("↻  Başka bir manevi hatırlatma",()->{heartIndex=(heartIndex+1)%heartWords.length;show.run();});
+  add("↻  Yeni bir manevi hatırlatma",()->{int next;do{next=new java.util.Random().nextInt(heartWords.length);}while(next==heartIndex);heartIndex=next;show.run();});
   add("🤲  Bugün bir hayra yönel",()->{String[] deeds={"Bir yakınının hâlini hatırını sor.","İmkânın varsa bir ihtiyaç sahibine yardım et.","İki dakika dua et ve içinden geçenleri Allah’a aç.","Bir gönül al; güzel bir söz söyle.","Kısa bir yürüyüş yap, sonra sakinlikle namazına hazırlan."};String deed=deeds[new java.util.Random().nextInt(deeds.length)];new AlertDialog.Builder(this).setTitle("Bugünün küçük iyiliği").setMessage(deed).setPositiveButton("İnşallah",null).show();});
   root.addView(txt("Hatırla: Üzüntü yaşamak imanının zayıf olduğu anlamına gelmez. Sıkıntın uzun sürüyor veya günlük hayatını etkiliyorsa güvendiğin biriyle ve bir ruh sağlığı uzmanıyla konuşmak da doğru bir adımdır. Manevi destek, gerektiğinde profesyonel desteğin yerini tutmaz.",13,Color.LTGRAY,false),lp(-1,-2,16,12));
   add("Ana sayfaya dön",()->home());
