@@ -71,7 +71,8 @@ public class MainActivity extends Activity implements SensorEventListener{
   root.addView(picker);
   Spinner reciterPicker=new Spinner(this);String[] reciterNames={"Mişârî Râşid el-Afâsî","Abdulbasit Abdüssamed","Mahmud Halil el-Husarî","Muhammed Sıddık el-Minşâvî"};String[] reciterIds={"ar.alafasy","ar.abdulsamad","ar.husary","ar.minshawi"};reciterPicker.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,reciterNames));reciterPicker.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onItemSelected(android.widget.AdapterView<?> p,android.view.View v,int pos,long id){selectedReciter=reciterIds[pos];}public void onNothingSelected(android.widget.AdapterView<?> p){}});root.addView(txt("Tilavet okuyucusu",14,gold,true));root.addView(reciterPicker);root.addView(quranStatus);
   add("▶ Arapça tilaveti çal",()->{playMealAfterRecitation=false;playQuranAudio(selectedReciter);});
-  add("▶ Arapça, ardından Elmalılı mealini seslendir",()->{speakElmaliliAfterRecitation=true;playMealAfterRecitation=false;playQuranAudio(selectedReciter);});\n  add("🔊 Elmalılı mealini cihaz sesiyle oku",()->speakMealChunks(currentMealText));
+  add("▶ Arapça, ardından Elmalılı mealini seslendir",()->{speakElmaliliAfterRecitation=true;playMealAfterRecitation=false;playQuranAudio(selectedReciter);});
+  add("🔊 Elmalılı mealini cihaz sesiyle oku",()->speakMealChunks(currentMealText));
   add("▶ Yalnız Türkçe Vakıf meali sesini çal",()->{playMealAfterRecitation=false;playQuranAudio("tr.vakfi-audio");});
   add("■ Sesi durdur",()->{playMealAfterRecitation=false;speakElmaliliAfterRecitation=false;stopQuran();if(tts!=null)tts.stop();});
   ScrollView textScroll=new ScrollView(this);LinearLayout textBox=new LinearLayout(this);textBox.setOrientation(1);textBox.addView(arabic);textBox.addView(meal);textScroll.addView(textBox);root.addView(textScroll,new LinearLayout.LayoutParams(-1,0,1));
