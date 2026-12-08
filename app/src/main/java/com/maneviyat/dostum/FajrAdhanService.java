@@ -1,0 +1,12 @@
+package com.maneviyat.dostum;
+import android.app.*;import android.content.*;import android.media.*;import android.os.*;import android.speech.tts.TextToSpeech;import java.util.*;
+public class FajrAdhanService extends Service{
+ MediaPlayer player;TextToSpeech tts;boolean spoken=false;
+ static final String AUDIO="https://commons.wikimedia.org/wiki/Special:Redirect/file/Beautiful_adhan.ogg";
+ @Override public void onCreate(){super.onCreate();if(Build.VERSION.SDK_INT>=26){NotificationChannel ch=new NotificationChannel("fajr_adhan","Sabah ezanı",NotificationManager.IMPORTANCE_LOW);((NotificationManager)getSystemService(NOTIFICATION_SERVICE)).createNotificationChannel(ch);}Notification n=new Notification.Builder(this,"fajr_adhan").setSmallIcon(android.R.drawable.ic_lock_idle_alarm).setContentTitle("Maneviyat Dostum").setContentText("Sabah ezanı hazırlanıyor").build();startForeground(81002,n);}
+ @Override public int onStartCommand(Intent i,int flags,int id){playAdhan();return START_NOT_STICKY;}
+ void playAdhan(){try{player=new MediaPlayer();player.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());player.setDataSource(AUDIO);player.setOnPreparedListener(p->p.start());player.setOnCompletionListener(p->speak());player.setOnErrorListener((p,w,e)->{speak();return true;});player.prepareAsync();}catch(Exception e){speak();}}
+ void speak(){if(spoken)return;spoken=true;if(player!=null){try{player.release();}catch(Exception ignored){}player=null;}tts=new TextToSpeech(this,status->{if(status==TextToSpeech.SUCCESS){tts.setLanguage(new Locale("tr","TR"));tts.speak("Haydi Ahmet, namaza kalk ve Allah’a yönel.",TextToSpeech.QUEUE_FLUSH,null,"fajr_message");tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener(){public void onStart(String id){}public void onDone(String id){stopSelf();}public void onError(String id){stopSelf();}});}else stopSelf();});}
+ @Override public void onDestroy(){if(player!=null){player.release();player=null;}if(tts!=null){tts.stop();tts.shutdown();}stopForeground(true);super.onDestroy();}
+ @Override public android.os.IBinder onBind(Intent i){return null;}
+}
