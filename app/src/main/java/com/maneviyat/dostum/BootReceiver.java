@@ -10,13 +10,14 @@ public class BootReceiver extends BroadcastReceiver{
    String[] times=raw.split(",");if(times.length!=6)return;
    String key=new SimpleDateFormat("yyyyMMdd",Locale.US).format(new Date());
    AlarmManager am=(AlarmManager)c.getSystemService(Context.ALARM_SERVICE);if(am==null)return;
-   int[] ids={0,2,3,4,5};String[] names={"İmsak","","Öğle","İkindi","Akşam","Yatsı"};
+   int[] ids={0,2,3,4,5};int[] ends={1,3,4,5,0};String[] names={"İmsak","","Öğle","İkindi","Akşam","Yatsı"};
    Calendar now=Calendar.getInstance();
-   for(int id:ids){
-    String[] hm=times[id].split(":");Calendar at=(Calendar)now.clone();
-    at.set(Calendar.HOUR_OF_DAY,Integer.parseInt(hm[0]));at.set(Calendar.MINUTE,Integer.parseInt(hm[1]));at.set(Calendar.SECOND,0);at.set(Calendar.MILLISECOND,0);at.add(Calendar.MINUTE,-30);
+   for(int k=0;k<ids.length;k++){
+    int id=ids[k],end=ends[k];String[] hm=times[end].split(":");Calendar at=(Calendar)now.clone();
+    at.set(Calendar.HOUR_OF_DAY,Integer.parseInt(hm[0]));at.set(Calendar.MINUTE,Integer.parseInt(hm[1]));at.set(Calendar.SECOND,0);at.set(Calendar.MILLISECOND,0);
+    if(id==5)at.add(Calendar.DAY_OF_YEAR,1);at.add(Calendar.MINUTE,-30);
     if(at.getTimeInMillis()<=now.getTimeInMillis())continue;
-    Intent alarm=new Intent(c,PrayerReminderReceiver.class);alarm.putExtra("day",key);alarm.putExtra("index",id);alarm.putExtra("name",names[id]);alarm.putExtra("time",times[id]);
+    Intent alarm=new Intent(c,PrayerReminderReceiver.class);alarm.putExtra("day",key);alarm.putExtra("index",id);alarm.putExtra("name",names[id]);alarm.putExtra("time",times[end]);
     int request=Integer.parseInt(key.substring(2)+id);
     PendingIntent pi=PendingIntent.getBroadcast(c,request,alarm,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
     am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,at.getTimeInMillis(),pi);
